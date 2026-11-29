@@ -73,7 +73,7 @@ const winnerCards = [
     icon: Zap,
   },
   {
-    title: "Best Women's Team",
+    title: "Women in STEM",
     image: "/winners/Best_Womens.JPG",
     icon: Users,
   },
@@ -280,12 +280,9 @@ export default function Home() {
                     sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 34vw"
                     className="object-cover object-center transition duration-500 group-hover:scale-[1.035]"
                   />
-                  {/* Hide the women's team award name until the correct wording is confirmed. */}
-                  {card.title !== "Best Women's Team" && (
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/65 to-transparent px-5 pb-3 pt-5">
-                      <h3 className="winner-placement-label text-xl font-black sm:text-2xl">{card.title}</h3>
-                    </div>
-                  )}
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/65 to-transparent px-5 pb-3 pt-5">
+                    <h3 className="winner-placement-label text-xl font-black sm:text-2xl">{card.title}</h3>
+                  </div>
                 </div>
               </motion.article>
               );

@@ -24,9 +24,37 @@ const CURRENT_YEAR_SPONSORS: Sponsor[] = [
     logoUrl: "https://shopify-assets.shopifycdn.com/shopifycloud/brochure/assets/brand-assets/shopify-logo-primary-logo-456baa801ee66a0a435671082365958316831c9960c480451dd0330bcdae304f.svg",
     websiteUrl: "https://www.shopify.com",
     tier: 4,
-  },
+  },  
   {
     id: 3,
+    name: "Halton Environmental Network",
+    logoUrl: "https://static.wixstatic.com/media/f9a1ee_18dd6de08f794181b8ee55e4a8e3f88e~mv2.png/v1/fit/w_2500,h_1330,al_c/f9a1ee_18dd6de08f794181b8ee55e4a8e3f88e~mv2.png",
+    websiteUrl: "https://www.haltonenvironment.ca/",
+    tier: 1,
+  },
+  {
+    id: 4,
+    name: "Toronto Metropolitan",
+    logoUrl: "/tmu.png.png",
+    websiteUrl: "https://www.torontomu.ca/",
+    tier: 4,
+  },  
+  {
+    id: 5,
+    name: "Deloitte",
+    logoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Logo_of_Deloitte.svg/3840px-Logo_of_Deloitte.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    websiteUrl: "https://www.deloitte.com/",
+    tier: 4,
+  },  
+  {
+    id: 6,
+    name: "University of Waterloo",
+    logoUrl: "/uwaterloo-logo.png",
+    websiteUrl: "https://uwaterloo.ca/",
+    tier: 4,
+  },  
+  {
+    id: 7,
     name: "Brock University",
     logoUrl:
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Brock_University_Logo_2022.svg/1280px-Brock_University_Logo_2022.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20230630120706",
@@ -34,7 +62,7 @@ const CURRENT_YEAR_SPONSORS: Sponsor[] = [
     tier: 5,
   },
   {
-    id: 4,
+    id: 8,
     name: "Art of Problem Solving",
     logoUrl: "https://artofproblemsolving.com/assets/images/logos/aops-online.svg",
     websiteUrl: "https://artofproblemsolving.com/",
@@ -42,7 +70,7 @@ const CURRENT_YEAR_SPONSORS: Sponsor[] = [
   },
 ];
 
-const FEATURED_SPONSOR = CURRENT_YEAR_SPONSORS.find(
+const FEATURED_SPONSOR = CURRENT_YEAR_SPONSORS.filter(
   (sponsor) => sponsor.tier === 1,
 );
 const SUPPORTING_SPONSORS = CURRENT_YEAR_SPONSORS.filter(
@@ -58,9 +86,10 @@ function SponsorCard({
 }) {
   return (
     <article
+      key={`${sponsor.id}`}
       className={`flex min-w-0 flex-col border p-3 sm:p-4 ${
         featured
-          ? "col-span-full border-2 sm:col-span-3 sm:grid sm:grid-cols-2 sm:items-stretch"
+          ? "col-span-full border-2 sm:col-span-full sm:grid sm:grid-cols-2 sm:items-stretch"
           : sponsor.tier == 4 ? "border-2"
           : ""
       }`}
@@ -86,7 +115,7 @@ function SponsorCard({
           className={`w-full object-contain transition-transform duration-200 group-hover:scale-[1.04] ${
             featured
               ? "max-h-36 sm:max-h-48"
-              : "max-h-16 sm:max-h-20"
+              : "max-h-24 sm:max-h-20"
           }`}
           loading="lazy"
           draggable={false}
@@ -103,6 +132,9 @@ function SponsorCard({
               ? "font-sacco text-3xl sm:text-4xl"
               : "text-sm sm:text-base"
           }`}
+          style={{
+            letterSpacing: 1 
+          }}
         >
           {sponsor.name}
         </h3>
@@ -123,7 +155,9 @@ export default function SponsorsGrid() {
 
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-      <SponsorCard sponsor={FEATURED_SPONSOR} featured />
+      {FEATURED_SPONSOR.map((sponser) => (
+        <SponsorCard sponsor={sponser} featured />
+      ))}
       {SUPPORTING_SPONSORS.map((sponsor) => (
         <SponsorCard key={sponsor.id} sponsor={sponsor} />
       ))}

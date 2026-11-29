@@ -129,7 +129,7 @@ body { background: #63828d; }
 .htr-open-content .metro-horizontal-text,
 .htr-open-content .metro-horizontal-number,
 #history .htr-open-content span { color: #183b4b !important; text-shadow: none !important; }
-.htr-open-content :is(h2,h3,h4) { text-transform: none !important; letter-spacing: -.025em !important; font-weight: 700; line-height: 1.08; }
+.htr-open-content :is(h2,h3,h4) { text-transform: none !important; letter-spacing: -.025em; font-weight: 700; line-height: 1.08; }
 .htr-open-content h2 { font-size: clamp(2.8rem,5.4vw,5.4rem); }
 .htr-open-content p { font-size: clamp(1.08rem,1.4vw,1.25rem); line-height: 1.7; font-weight: 450 !important; }
 .htr-open-content p[class*="uppercase"], .htr-open-content .htr-eyebrow { font-size: 1rem; text-transform: none; letter-spacing: .025em; font-weight: 700 !important; color: #3f696a !important; }
