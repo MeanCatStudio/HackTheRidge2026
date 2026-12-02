@@ -68,6 +68,13 @@ const CURRENT_YEAR_SPONSORS: Sponsor[] = [
     websiteUrl: "https://artofproblemsolving.com/",
     tier: 5,
   },
+  {
+    id: 9,
+    name: ".XYZ",
+    logoUrl: "/xyz-logo.svg",
+    websiteUrl: "https://gen.xyz/",
+    tier: 4,
+  },  
 ];
 
 const FEATURED_SPONSOR = CURRENT_YEAR_SPONSORS.filter(
@@ -76,6 +83,7 @@ const FEATURED_SPONSOR = CURRENT_YEAR_SPONSORS.filter(
 const SUPPORTING_SPONSORS = CURRENT_YEAR_SPONSORS.filter(
   (sponsor) => sponsor.tier !== 1,
 );
+SUPPORTING_SPONSORS.sort((a, b) => { return a.tier - b.tier; })
 
 function SponsorCard({
   sponsor,
@@ -105,7 +113,7 @@ function SponsorCard({
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Visit ${sponsor.name}`}
-        className={`group flex min-h-32 items-center justify-center p-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--city-accent)] sm:min-h-36 sm:p-6 ${
+        className={`group flex min-h-24 items-center justify-center p-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--city-accent)] sm:min-h-36 sm:p-6 ${
           featured ? "bg-[#263b37]" : "bg-[#f7eedb]"
         }`}
       >
@@ -115,7 +123,7 @@ function SponsorCard({
           className={`w-full object-contain transition-transform duration-200 group-hover:scale-[1.04] ${
             featured
               ? "max-h-36 sm:max-h-48"
-              : "max-h-24 sm:max-h-20"
+              : "max-h-16 sm:max-h-20"
           }`}
           loading="lazy"
           draggable={false}
