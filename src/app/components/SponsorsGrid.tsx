@@ -75,6 +75,41 @@ const CURRENT_YEAR_SPONSORS: Sponsor[] = [
     websiteUrl: "https://gen.xyz/",
     tier: 4,
   },  
+  {
+    id: 10,
+    name: "Geotab",
+    logoUrl: "https://cdn-public.softwarereviews.com/production/logos/offerings/10438/large/Geotab.png?1662125876",
+    websiteUrl: "https://www.geotab.com/",
+    tier: 5
+  },  
+  {
+    id: 11,
+    name: "Vue School",
+    logoUrl: "https://blog.vueschool.io/wp-content/uploads/2024/05/vueschool-logo.png",
+    websiteUrl: "https://vueschool.io/",
+    tier: 5
+  },  
+  {
+    id: 12,
+    name: "Dominos",
+    logoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Domino%27s_pizza_logo.svg/3840px-Domino%27s_pizza_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    websiteUrl: "https://www.dominos.ca/",
+    tier: 5
+  },  
+  {
+    id: 13,
+    name: "Pup and Patio",
+    logoUrl: "https://theoakvillepump.com/wp-content/uploads/2026/08/5f7e0da408d3fa9b1f660d14_favicon-256px.png",
+    websiteUrl: "https://theoakvillepump.com/",
+    tier: 5
+  },  
+  {
+    id: 14,
+    name: "Gotcha Bubble Tea",
+    logoUrl: "https://www.gotchabubbletea.ca/images/l1.webp",
+    websiteUrl: "https://www.gotchabubbletea.ca/",
+    tier: 5
+  }
 ];
 
 const FEATURED_SPONSOR = CURRENT_YEAR_SPONSORS.filter(
